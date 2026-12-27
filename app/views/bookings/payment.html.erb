@@ -1,0 +1,93 @@
+<% content_for :title, "Pembayaran #{@booking.booking_code} — Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <%= link_to booking_path(@booking), class: "inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition hover:text-primary" do %>
+    <%= icon "arrow-right", css: "h-4 w-4 rotate-180" %>
+    Kembali ke detail tiket
+  <% end %>
+
+  <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Pembayaran</span>
+      <h1 class="section-title mt-3 text-ink">Satu langkah lagi, <em>silakan bayar.</em></h1>
+      <p class="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+        Kamu akan diarahkan ke halaman pembayaran <strong class="text-ink-soft">Midtrans</strong>.
+        Pilih metode favoritmu — QRIS, transfer bank, kartu kredit, atau e-wallet — lalu selesaikan pembayaran.
+      </p>
+
+      <div class="card mt-7 p-5 sm:p-6">
+        <h2 class="font-display text-2xl text-ink"><%= @booking.showtime.movie.title %></h2>
+        <p class="mt-1 text-xs text-muted"><%= @booking.showtime.movie.genre %> &middot; <%= runtime_label(@booking.showtime.movie.duration) %></p>
+
+        <dl class="mt-5 grid gap-4 border-t border-line pt-5 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Bioskop</dt>
+            <dd class="mt-1 font-semibold text-ink"><%= @booking.showtime.studio.name %> &middot; <%= @booking.showtime.studio.location %></dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Jadwal</dt>
+            <dd class="mt-1 font-semibold text-ink"><%= full_date(@booking.showtime.show_date) %>, <%= showtime_time(@booking.showtime) %></dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Kursi (<%= @booking.booking_seats.size %>)</dt>
+            <dd class="mt-1 font-semibold text-ink"><%= booking_seats_label(@booking) %></dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Kode booking</dt>
+            <dd class="mt-1 font-mono font-semibold text-ink"><%= @booking.booking_code %></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        <div class="flex items-center gap-2.5 rounded-2xl border border-line bg-parchment px-4 py-3 text-xs font-medium text-ink-soft">
+          <span class="quick-fact-icon !h-8 !w-8"><%= icon "shield", css: "h-4 w-4" %></span>
+          Diproses Midtrans
+        </div>
+        <div class="flex items-center gap-2.5 rounded-2xl border border-line bg-parchment px-4 py-3 text-xs font-medium text-ink-soft">
+          <span class="quick-fact-icon !h-8 !w-8"><%= icon "clock", css: "h-4 w-4" %></span>
+          Batas bayar 2 jam
+        </div>
+        <div class="flex items-center gap-2.5 rounded-2xl border border-line bg-parchment px-4 py-3 text-xs font-medium text-ink-soft">
+          <span class="quick-fact-icon !h-8 !w-8"><%= icon "ticket", css: "h-4 w-4" %></span>
+          E-tiket otomatis aktif
+        </div>
+      </div>
+    </div>
+
+    <aside class="card sticky top-24 p-6">
+      <span class="eyebrow"><span class="eyebrow-line"></span>Ringkasan bayar</span>
+
+      <div class="mt-4 flex flex-col gap-3 text-sm">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-muted">Tiket &times; <%= @booking.booking_seats.size %></span>
+          <span class="font-semibold text-ink"><%= rupiah(@booking.total_price) %></span>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-muted">Biaya layanan</span>
+          <span class="font-semibold text-ink">Rp0</span>
+        </div>
+      </div>
+
+      <div class="mt-4 flex items-end justify-between gap-3 border-t border-line pt-4">
+        <span class="text-xs font-bold uppercase tracking-[0.14em] text-muted">Total bayar</span>
+        <span class="font-display text-3xl leading-none text-primary"><%= rupiah(@booking.total_price) %></span>
+      </div>
+
+      <%= button_to payments_path(booking_id: @booking.id), method: :post, class: "btn btn-primary btn-block btn-lg mt-6", data: { turbo: false } do %>
+        <%= icon "credit-card", css: "h-4 w-4" %>
+        Bayar sekarang
+      <% end %>
+
+      <%= button_to cancel_booking_path(@booking), method: :post, class: "btn btn-ghost btn-block btn-sm mt-2.5",
+                    form: { data: { turbo_confirm: "Batalkan booking ini? Kursi akan dilepas." } } do %>
+        Batalkan booking
+      <% end %>
+
+      <p class="mt-4 text-center text-[0.7rem] leading-relaxed text-muted">
+        Dengan melanjutkan, kamu menyetujui syarat pembelian tiket Movix.
+        Status pembayaran diperbarui otomatis oleh Midtrans.
+      </p>
+    </aside>
+  </div>
+</section>

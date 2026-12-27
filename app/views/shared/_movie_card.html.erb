@@ -1,0 +1,54 @@
+<%# locals: movie, showtimes (array showtime) %>
+<article class="movie-card">
+  <div class="movie-poster-wrap">
+    <%= image_tag movie_poster_path(movie), alt: "Poster #{movie.title}", class: "movie-poster", loading: "lazy" %>
+    <div class="poster-shade"></div>
+    <span class="poster-badge left-3 top-3 bg-cream/90 text-ink"><%= movie.genre %></span>
+    <% if movie.imdb_rating.present? %>
+      <span class="poster-badge right-3 top-3 bg-gold text-night">
+        <%= icon "star", css: "h-3 w-3" %>
+        <%= number_with_precision(movie.imdb_rating, precision: 1, separator: ",") %>
+      </span>
+    <% end %>
+    <span class="poster-badge bottom-3 left-3 bg-night/75 text-white"><%= movie.age_rating.presence || "13+" %></span>
+    <span class="poster-badge bottom-3 right-3 bg-night/75 text-white">
+      <%= icon "clock", css: "h-3 w-3" %>
+      <%= runtime_label(movie.duration) %>
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-display text-2xl leading-tight text-ink"><%= movie.title %></h3>
+    <p class="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">
+      <%= movie.tagline.presence || movie.description.to_s.truncate(95) %>
+    </p>
+
+    <% showtimes = Array(showtimes) %>
+    <% if showtimes.any? %>
+      <div class="mt-4">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-muted">Jam tayang</p>
+        <div class="mt-2 flex flex-wrap gap-2">
+          <% showtimes.first(4).each do |showtime| %>
+            <%= link_to showtime_time(showtime), select_seats_showtime_path(showtime),
+                        class: "showtime-chip",
+                        title: "#{showtime.studio.name} · #{rupiah(showtime.price)}" %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center gap-2">
+        <%= link_to select_seats_showtime_path(showtimes.first), class: "btn btn-primary btn-sm flex-1" do %>
+          Pilih tiket <%= icon "arrow-right", css: "h-4 w-4" %>
+        <% end %>
+        <%= link_to "Detail", movie_path(movie), class: "btn btn-outline btn-sm", "aria-label": "Detail #{movie.title}" %>
+      </div>
+    <% else %>
+      <p class="mt-4 text-xs text-muted">Belum ada jadwal di lokasi ini pada tanggal tersebut.</p>
+      <div class="mt-4">
+        <%= link_to movie_path(movie), class: "btn btn-outline btn-sm w-full" do %>
+          Lihat detail film <%= icon "arrow-right", css: "h-3.5 w-3.5" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</article>

@@ -1,0 +1,15 @@
+paid_a1:
+  booking: paid
+  seat: niskala_a1
+
+paid_a2:
+  booking: paid
+  seat: niskala_a2
+
+other_b1:
+  booking: other_paid
+  seat: niskala_b1
+
+pending_c1:
+  booking: pending
+  seat: senja_c1

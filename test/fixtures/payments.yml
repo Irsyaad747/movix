@@ -1,0 +1,23 @@
+paid_payment:
+  booking: paid
+  order_id: MVX-PAID01
+  transaction_id: txn-paid-001
+  amount: 100000
+  payment_method: qris
+  status: paid
+  paid_at: <%= Time.current.iso8601 %>
+
+other_payment:
+  booking: other_paid
+  order_id: MVX-OTHER1
+  transaction_id: txn-other-001
+  amount: 50000
+  payment_method: bank_transfer
+  status: paid
+  paid_at: <%= Time.current.iso8601 %>
+
+pending_payment:
+  booking: pending
+  order_id: MVX-PEND01
+  amount: 45000
+  status: pending

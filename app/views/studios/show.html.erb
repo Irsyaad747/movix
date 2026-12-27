@@ -1,0 +1,60 @@
+<% content_for :title, "#{@studio.name} — Admin Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <%= link_to studios_path, class: "inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition hover:text-primary" do %>
+    <%= icon "arrow-right", css: "h-4 w-4 rotate-180" %>
+    Kembali ke daftar studio
+  <% end %>
+
+  <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Studio</span>
+      <h1 class="section-title mt-3 text-ink"><%= @studio.name %></h1>
+      <p class="mt-2 text-sm text-muted"><%= @studio.location %> &middot; Kapasitas <%= @studio.capacity %> kursi</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <%= link_to "Edit studio", edit_studio_path(@studio), class: "btn btn-outline btn-sm" %>
+      <%= button_to "Hapus", studio_path(@studio), method: :delete, class: "btn btn-danger btn-sm",
+                    form: { data: { turbo_confirm: "Hapus studio #{@studio.name}?" } } %>
+    </div>
+  </div>
+
+  <div class="mt-7 grid gap-4 sm:grid-cols-3">
+    <%= render "shared/stats_card", title: "Lokasi", value: @studio.location %>
+    <%= render "shared/stats_card", title: "Kapasitas", value: "#{@studio.capacity} kursi" %>
+    <%= render "shared/stats_card", title: "Jadwal tayang", value: @studio.showtimes.count %>
+  </div>
+
+  <div class="mt-9">
+    <h2 class="font-display text-2xl text-ink">Jadwal di studio ini</h2>
+    <% showtimes = @studio.showtimes.includes(:movie).from_today.chronological %>
+    <% if showtimes.any? %>
+      <div class="table-wrap mt-4">
+        <table class="table-warm">
+          <thead>
+            <tr>
+              <th>Film</th>
+              <th>Tanggal</th>
+              <th>Jam</th>
+              <th>Harga</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% showtimes.each do |showtime| %>
+              <tr>
+                <td class="font-semibold text-ink"><%= showtime.movie.title %></td>
+                <td><%= full_date(showtime.show_date) %></td>
+                <td><%= showtime_time(showtime) %></td>
+                <td class="font-semibold text-ink"><%= rupiah(showtime.price) %></td>
+                <td class="text-right"><%= link_to "Detail", showtime_path(showtime), class: "btn btn-outline btn-sm" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="mt-3 text-sm text-muted">Belum ada jadwal mendatang di studio ini.</p>
+    <% end %>
+  </div>
+</section>

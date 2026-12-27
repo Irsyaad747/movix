@@ -1,0 +1,50 @@
+<% content_for :title, "Kelola Film — Admin Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Admin</span>
+      <h1 class="section-title mt-3 text-ink">Kelola <em>film.</em></h1>
+      <p class="mt-2 text-sm text-muted"><%= @movies.size %> film terdaftar di Movix.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <%= link_to admin_path, class: "btn btn-outline btn-sm" do %><%= icon "layout-dashboard", css: "h-4 w-4" %> Dashboard<% end %>
+      <%= link_to new_movie_path, class: "btn btn-primary btn-sm" do %><%= icon "plus", css: "h-4 w-4" %> Tambah film<% end %>
+    </div>
+  </div>
+
+  <% if @movies.any? %>
+    <div class="mt-7 grid gap-4 md:grid-cols-2">
+      <% @movies.each do |movie| %>
+        <article class="card flex gap-4 p-4">
+          <div class="h-36 shrink-0 overflow-hidden rounded-xl bg-night" style="width: 6.5rem;">
+            <%= image_tag movie_poster_path(movie), alt: "Poster #{movie.title}", class: "h-full w-full object-cover" %>
+          </div>
+          <div class="flex min-w-0 flex-1 flex-col">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="chip chip-sand"><%= movie.genre %></span>
+              <span class="chip <%= movie.now_showing? ? 'bg-moss-soft text-moss' : 'bg-amber-soft text-amber' %>"><%= movie.now_showing? ? "Tayang" : "Segera" %></span>
+            </div>
+            <h3 class="mt-2 font-display text-xl leading-tight text-ink"><%= movie.title %></h3>
+            <p class="mt-1 text-xs text-muted"><%= runtime_label(movie.duration) %> &middot; Rating <%= movie.imdb_rating.presence || "-" %> &middot; <%= movie.age_rating.presence || "13+" %></p>
+            <div class="mt-auto flex flex-wrap items-center gap-2 pt-3">
+              <%= link_to "Detail", movie_path(movie), class: "btn btn-outline btn-sm" %>
+              <%= link_to "Edit", edit_movie_path(movie), class: "btn btn-outline btn-sm" %>
+              <%= button_to "Hapus", movie_path(movie), method: :delete, class: "btn btn-danger btn-sm",
+                            form: { data: { turbo_confirm: "Hapus film #{movie.title} beserta jadwalnya?" } } %>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="mt-7">
+      <%= render "shared/empty_state",
+                 title: "Belum ada film",
+                 description: "Tambahkan film pertama agar tampil di beranda Movix.",
+                 icon_name: "film",
+                 link_text: "Tambah film",
+                 link_path: new_movie_path %>
+    </div>
+  <% end %>
+</section>

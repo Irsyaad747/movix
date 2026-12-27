@@ -1,0 +1,37 @@
+<%# locals: booking, show_user (optional) %>
+<div class="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+  <div class="hidden h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-night sm:block">
+    <%= image_tag movie_poster_path(booking.showtime.movie), alt: "", class: "h-full w-full object-cover" %>
+  </div>
+
+  <div class="min-w-0 flex-1">
+    <div class="flex flex-wrap items-center gap-2">
+      <h3 class="font-display text-xl leading-tight text-ink"><%= booking.showtime.movie.title %></h3>
+      <span class="chip <%= status_badge_class(booking.status) %>"><%= status_label(booking.status) %></span>
+    </div>
+    <p class="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted"><%= booking.booking_code %></p>
+    <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
+      <span class="inline-flex items-center gap-1.5">
+        <%= icon "map-pin", css: "h-3.5 w-3.5 text-primary" %>
+        <%= booking.showtime.studio.name %> &middot; <%= booking.showtime.studio.location %>
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <%= icon "calendar", css: "h-3.5 w-3.5 text-primary" %>
+        <%= short_date(booking.showtime.show_date) %> &middot; <%= showtime_time(booking.showtime) %>
+      </span>
+      <% if local_assigns[:show_user] %>
+        <span class="inline-flex items-center gap-1.5">
+          <%= icon "user", css: "h-3.5 w-3.5 text-primary" %>
+          <%= booking.user.name %>
+        </span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between gap-4 border-t border-line pt-4 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+    <span class="font-display text-xl text-primary"><%= rupiah(booking.total_price) %></span>
+    <%= link_to booking_path(booking), class: "btn btn-outline btn-sm" do %>
+      Lihat tiket <%= icon "arrow-right", css: "h-3.5 w-3.5" %>
+    <% end %>
+  </div>
+</div>

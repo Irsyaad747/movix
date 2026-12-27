@@ -1,0 +1,11 @@
+<%# locals: title, description, icon_name (optional), link_text & link_path (optional) %>
+<div class="card flex flex-col items-center px-6 py-12 text-center">
+  <span class="grid h-14 w-14 place-items-center rounded-2xl bg-sand text-primary">
+    <%= icon local_assigns.fetch(:icon_name, "film"), css: "h-6 w-6" %>
+  </span>
+  <h3 class="mt-4 font-display text-2xl text-ink"><%= title %></h3>
+  <p class="mt-1 max-w-md text-sm text-muted"><%= description %></p>
+  <% if local_assigns[:link_path].present? %>
+    <%= link_to local_assigns[:link_text], local_assigns[:link_path], class: "btn btn-primary btn-sm mt-5" %>
+  <% end %>
+</div>

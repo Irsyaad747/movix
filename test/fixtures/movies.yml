@@ -1,0 +1,43 @@
+niskala:
+  title: "Niskala: Cahaya di Ujung Dunia"
+  genre: Fiksi ilmiah
+  duration: 134
+  imdb_rating: 8.7
+  age_rating: "13+"
+  tagline: Cahaya di ujung dunia.
+  description: Perjalanan menelusuri harapan yang tersisa di ujung dunia.
+  poster_path: posters/film-feature.webp
+  status: now_showing
+
+senja:
+  title: Senja di Bioskop Tua
+  genre: Drama
+  duration: 112
+  imdb_rating: 8.8
+  age_rating: "13+"
+  tagline: Kenangan yang belum selesai.
+  description: Sebuah cerita tentang perpisahan, ingatan, dan layar yang tak pernah gelap.
+  poster_path: posters/poster-senja.webp
+  status: now_showing
+
+komet:
+  title: Komet Terakhir
+  genre: Petualangan
+  duration: 118
+  imdb_rating: 9.1
+  age_rating: "13+"
+  tagline: Mengejar cahaya di langit.
+  description: Petualangan hangat tentang keberanian dan rasa ingin tahu.
+  poster_path: posters/poster-komet.webp
+  status: now_showing
+
+rumah:
+  title: Rumah untuk Pulang
+  genre: Keluarga
+  duration: 105
+  imdb_rating: 8.9
+  age_rating: Semua umur
+  tagline: Selalu ada ruang untuk cerita baru.
+  description: Kisah keluarga yang hangat tentang tempat paling nyaman untuk kembali.
+  poster_path: posters/poster-rumah.webp
+  status: coming_soon

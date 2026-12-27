@@ -1,0 +1,59 @@
+niskala_a1:
+  showtime: today_niskala
+  seat_number: A1
+  booked: true
+
+niskala_a2:
+  showtime: today_niskala
+  seat_number: A2
+  booked: true
+
+niskala_a3:
+  showtime: today_niskala
+  seat_number: A3
+  booked: false
+
+niskala_a4:
+  showtime: today_niskala
+  seat_number: A4
+  booked: false
+
+niskala_a5:
+  showtime: today_niskala
+  seat_number: A5
+  booked: false
+
+niskala_a6:
+  showtime: today_niskala
+  seat_number: A6
+  booked: false
+
+niskala_a7:
+  showtime: today_niskala
+  seat_number: A7
+  booked: false
+
+niskala_b1:
+  showtime: today_niskala
+  seat_number: B1
+  booked: true
+
+senja_c1:
+  showtime: day3_senja
+  seat_number: C1
+  booked: true
+
+senja_c2:
+  showtime: day3_senja
+  seat_number: C2
+  booked: false
+
+senja_c3:
+  showtime: day3_senja
+  seat_number: C3
+  booked: false
+
+senja_c4:
+  showtime: day3_senja
+  seat_number: C4
+  booked: false

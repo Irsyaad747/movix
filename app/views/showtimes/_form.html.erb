@@ -1,0 +1,44 @@
+<%= form_with model: showtime, class: "flex flex-col gap-5" do |form| %>
+  <% if showtime.errors.any? %>
+    <div class="alert-error rounded-2xl px-4 py-3 text-sm font-medium">
+      <p class="font-semibold">Periksa kembali isian berikut:</p>
+      <ul class="mt-1 list-inside list-disc">
+        <% showtime.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <%= form.label :movie_id, "Film", class: "form-label" %>
+      <%= form.collection_select :movie_id, Movie.order(:title), :id, :title, { prompt: "Pilih film" }, class: "form-input", required: true %>
+    </div>
+
+    <div>
+      <%= form.label :studio_id, "Studio", class: "form-label" %>
+      <%= form.collection_select :studio_id, Studio.order(:location, :name), :id, ->(studio) { "#{studio.name} — #{studio.location}" }, { prompt: "Pilih studio" }, class: "form-input", required: true %>
+    </div>
+
+    <div>
+      <%= form.label :show_date, "Tanggal tayang", class: "form-label" %>
+      <%= form.date_field :show_date, class: "form-input", required: true %>
+    </div>
+
+    <div>
+      <%= form.label :show_time, "Jam tayang", class: "form-label" %>
+      <%= form.time_field :show_time, class: "form-input", required: true %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= form.label :price, "Harga tiket (Rp)", class: "form-label" %>
+      <%= form.number_field :price, class: "form-input", min: 0, step: 1000, placeholder: "45000", required: true %>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3 border-t border-line pt-5">
+    <%= form.submit showtime.persisted? ? "Simpan perubahan" : "Tambah jadwal", class: "btn btn-primary" %>
+    <%= link_to "Batal", showtimes_path, class: "btn btn-ghost" %>
+  </div>
+<% end %>

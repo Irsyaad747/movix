@@ -1,0 +1,13 @@
+<% if notice.present? %>
+  <div class="flash-notice mb-4 flex items-start gap-3 rounded-2xl px-4 py-3 text-sm font-medium" role="status">
+    <%= icon "check", css: "mt-0.5 h-4 w-4 shrink-0" %>
+    <span><%= notice %></span>
+  </div>
+<% end %>
+
+<% if alert.present? %>
+  <div class="flash-alert mb-4 flex items-start gap-3 rounded-2xl px-4 py-3 text-sm font-medium" role="alert">
+    <%= icon "info", css: "mt-0.5 h-4 w-4 shrink-0" %>
+    <span><%= alert %></span>
+  </div>
+<% end %>

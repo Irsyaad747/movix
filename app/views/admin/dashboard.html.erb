@@ -1,0 +1,104 @@
+<% content_for :title, "Dashboard Admin — Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Dashboard admin</span>
+      <h1 class="section-title mt-3 text-ink">Selamat datang, <em><%= current_user.name.split.first %>.</em></h1>
+      <p class="mt-2 text-sm text-muted">Ringkasan operasional Movix dan pintasan pengelolaan konten.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <%= link_to new_movie_path, class: "btn btn-primary btn-sm" do %><%= icon "plus", css: "h-4 w-4" %> Film<% end %>
+      <%= link_to new_showtime_path, class: "btn btn-outline btn-sm" do %><%= icon "plus", css: "h-4 w-4" %> Jadwal<% end %>
+      <%= link_to new_studio_path, class: "btn btn-outline btn-sm" do %><%= icon "plus", css: "h-4 w-4" %> Studio<% end %>
+    </div>
+  </div>
+
+  <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="card flex flex-col gap-2 p-5">
+      <span class="flex items-center justify-between text-[0.66rem] font-bold uppercase tracking-[0.14em] text-muted">
+        Film <span class="quick-fact-icon !h-8 !w-8"><%= icon "film", css: "h-4 w-4" %></span>
+      </span>
+      <span class="font-display text-4xl leading-none text-ink"><%= @movies %></span>
+      <span class="text-xs text-muted">Judul terdaftar</span>
+    </div>
+    <div class="card flex flex-col gap-2 p-5">
+      <span class="flex items-center justify-between text-[0.66rem] font-bold uppercase tracking-[0.14em] text-muted">
+        Total booking <span class="quick-fact-icon !h-8 !w-8"><%= icon "ticket", css: "h-4 w-4" %></span>
+      </span>
+      <span class="font-display text-4xl leading-none text-ink"><%= @bookings %></span>
+      <span class="text-xs text-muted">Sepanjang waktu</span>
+    </div>
+    <div class="card flex flex-col gap-2 p-5">
+      <span class="flex items-center justify-between text-[0.66rem] font-bold uppercase tracking-[0.14em] text-muted">
+        Pengguna <span class="quick-fact-icon !h-8 !w-8"><%= icon "users", css: "h-4 w-4" %></span>
+      </span>
+      <span class="font-display text-4xl leading-none text-ink"><%= @users %></span>
+      <span class="text-xs text-muted">Akun terdaftar</span>
+    </div>
+    <div class="card flex flex-col gap-2 p-5">
+      <span class="flex items-center justify-between text-[0.66rem] font-bold uppercase tracking-[0.14em] text-muted">
+        Pendapatan <span class="quick-fact-icon !h-8 !w-8"><%= icon "banknote", css: "h-4 w-4" %></span>
+      </span>
+      <span class="font-display text-3xl leading-none text-primary"><%= rupiah(@revenue) %></span>
+      <span class="text-xs text-muted">Dari booking lunas</span>
+    </div>
+  </div>
+
+  <div class="mt-6 flex flex-wrap gap-2">
+    <%= link_to admin_movies_path, class: "btn btn-outline btn-sm" do %>Kelola film<% end %>
+    <%= link_to studios_path, class: "btn btn-outline btn-sm" do %>Kelola studio<% end %>
+    <%= link_to showtimes_path, class: "btn btn-outline btn-sm" do %>Kelola jadwal<% end %>
+    <%= link_to payments_path, class: "btn btn-outline btn-sm" do %>Semua pembayaran<% end %>
+    <%= link_to bookings_path, class: "btn btn-outline btn-sm" do %>Semua booking<% end %>
+  </div>
+
+  <div class="mt-9">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="font-display text-2xl text-ink">Booking terbaru</h2>
+      <%= link_to "Lihat semua", bookings_path, class: "text-sm font-semibold text-primary hover:underline" %>
+    </div>
+
+    <% if @recent_bookings.any? %>
+      <div class="table-wrap mt-4">
+        <table class="table-warm">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Pelanggan</th>
+              <th>Film &amp; jadwal</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recent_bookings.each do |booking| %>
+              <tr>
+                <td class="font-mono text-xs font-semibold text-ink"><%= booking.booking_code %></td>
+                <td>
+                  <span class="font-semibold text-ink"><%= booking.user.name %></span>
+                  <span class="block text-xs text-muted"><%= booking.user.email %></span>
+                </td>
+                <td>
+                  <span class="font-semibold text-ink"><%= booking.showtime.movie.title %></span>
+                  <span class="block text-xs text-muted"><%= booking.showtime.studio.name %> &middot; <%= short_date(booking.showtime.show_date) %> &middot; <%= showtime_time(booking.showtime) %></span>
+                </td>
+                <td class="font-semibold text-ink"><%= rupiah(booking.total_price) %></td>
+                <td><span class="chip <%= status_badge_class(booking.status) %>"><%= status_label(booking.status) %></span></td>
+                <td><%= link_to "Detail", booking_path(booking), class: "btn btn-outline btn-sm" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="mt-4">
+        <%= render "shared/empty_state",
+                   title: "Belum ada booking",
+                   description: "Booking pelanggan akan muncul di sini.",
+                   icon_name: "ticket" %>
+      </div>
+    <% end %>
+  </div>
+</section>

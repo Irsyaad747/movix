@@ -1,0 +1,20 @@
+paid:
+  user: customer
+  showtime: today_niskala
+  booking_code: MVX-PAID01
+  total_price: 100000
+  status: paid
+
+other_paid:
+  user: other
+  showtime: today_niskala
+  booking_code: MVX-OTHER1
+  total_price: 50000
+  status: paid
+
+pending:
+  user: customer
+  showtime: day3_senja
+  booking_code: MVX-PEND01
+  total_price: 45000
+  status: pending

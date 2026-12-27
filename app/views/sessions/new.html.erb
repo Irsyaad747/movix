@@ -1,0 +1,54 @@
+<% content_for :title, "Masuk — Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <div class="card mx-auto grid max-w-5xl overflow-hidden lg:grid-cols-[0.9fr_1fr]">
+    <div class="relative hidden flex-col justify-between overflow-hidden bg-night p-9 text-white lg:flex">
+      <%= image_tag "posters/poster-senja.webp", alt: "", class: "absolute inset-0 h-full w-full object-cover opacity-45" %>
+      <div class="absolute inset-0 bg-gradient-to-t from-night via-night/70 to-night/20"></div>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <span class="brand-mark"><%= icon "film", css: "h-5 w-5" %></span>
+        <span class="flex flex-col leading-tight">
+          <span class="text-sm font-bold tracking-[0.18em]">MOVIX</span>
+          <span class="text-[0.68rem] text-white/65">bioskop &amp; ruang cerita</span>
+        </span>
+      </div>
+
+      <div class="relative z-10">
+        <p class="eyebrow text-gold"><span class="eyebrow-line"></span>Selamat datang kembali</p>
+        <h2 class="display-title mt-4 text-4xl leading-tight">Layar sudah menyala, <em class="text-gold">ceritamu menunggu.</em></h2>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
+          Masuk untuk melihat tiket, melanjutkan pembayaran, dan memesan kursi favoritmu.
+        </p>
+      </div>
+
+      <p class="relative z-10 text-xs text-white/50">&copy; <%= Time.current.year %> Movix</p>
+    </div>
+
+    <div class="p-7 sm:p-11">
+      <span class="eyebrow"><span class="eyebrow-line"></span>Masuk akun</span>
+      <h1 class="mt-3 font-display text-3xl leading-tight text-ink sm:text-4xl">Senang bertemu <em class="text-primary">lagi.</em></h1>
+      <p class="mt-2 text-sm text-muted">Belum punya akun? <%= link_to "Daftar gratis", register_path, class: "font-semibold text-primary underline underline-offset-4" %></p>
+
+      <%= form_with url: login_path, method: :post, class: "mt-7 flex flex-col gap-5" do |form| %>
+        <div>
+          <%= form.label :email, "Email", class: "form-label" %>
+          <%= form.email_field :email, value: params[:email], class: "form-input", placeholder: "nama@email.com", autocomplete: "email", required: true, autofocus: true %>
+        </div>
+
+        <div>
+          <%= form.label :password, "Password", class: "form-label" %>
+          <%= form.password_field :password, class: "form-input", placeholder: "Masukkan password", autocomplete: "current-password", required: true %>
+        </div>
+
+        <%= form.submit "Masuk", class: "btn btn-primary btn-block btn-lg" %>
+      <% end %>
+
+      <div class="mt-7 rounded-2xl bg-linen p-4 text-xs leading-relaxed text-muted">
+        <p class="font-semibold text-ink-soft">Akun demo</p>
+        <p class="mt-1">Customer: <code class="rounded bg-white px-1.5 py-0.5 font-mono text-ink">demo@movix.test</code> / <code class="rounded bg-white px-1.5 py-0.5 font-mono text-ink">password123</code></p>
+        <p>Admin: <code class="rounded bg-white px-1.5 py-0.5 font-mono text-ink">admin@movix.test</code> / <code class="rounded bg-white px-1.5 py-0.5 font-mono text-ink">password123</code></p>
+      </div>
+    </div>
+  </div>
+</section>

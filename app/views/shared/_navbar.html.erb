@@ -1,0 +1,89 @@
+<header class="site-header">
+  <div class="page-shell flex h-20 items-center justify-between gap-4">
+    <%= link_to root_path, class: "flex items-center gap-3", "aria-label": "Movix, beranda" do %>
+      <span class="brand-mark"><%= icon "film", css: "h-5 w-5" %></span>
+      <span class="flex flex-col leading-tight">
+        <span class="text-sm font-bold tracking-[0.18em] text-ink">MOVIX</span>
+        <span class="text-[0.68rem] text-muted">bioskop &amp; ruang cerita</span>
+      </span>
+    <% end %>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+      <%= link_to "Film", root_path(anchor: "film"), class: "rounded-lg px-3.5 py-2 text-sm font-medium text-ink-soft transition hover:bg-sand hover:text-ink" %>
+      <%= link_to "Jadwal", showtimes_path, class: "rounded-lg px-3.5 py-2 text-sm font-medium text-ink-soft transition hover:bg-sand hover:text-ink" %>
+      <%= link_to "Cara pesan", root_path(anchor: "cara-pesan"), class: "rounded-lg px-3.5 py-2 text-sm font-medium text-ink-soft transition hover:bg-sand hover:text-ink" %>
+      <% if logged_in? %>
+        <%= link_to "Tiket saya", bookings_path, class: "rounded-lg px-3.5 py-2 text-sm font-medium text-ink-soft transition hover:bg-sand hover:text-ink" %>
+      <% end %>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <% locations = cinema_locations %>
+      <% if locations.any? %>
+        <details class="relative hidden sm:block">
+          <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-xl border border-line bg-parchment px-3 py-2 text-sm font-medium text-ink-soft transition hover:border-primary hover:text-primary [&::-webkit-details-marker]:hidden" aria-label="Pilih bioskop">
+            <%= icon "map-pin", css: "h-4 w-4 text-primary" %>
+            <span><%= params[:location].presence || locations.first %></span>
+            <%= icon "chevron-down", css: "h-3.5 w-3.5 text-muted" %>
+          </summary>
+          <div class="absolute right-0 z-40 mt-2 w-52 rounded-2xl border border-line bg-parchment p-2 shadow-xl">
+            <% locations.each do |location| %>
+              <%= link_to root_path(location: location, anchor: "jadwal"), class: "flex items-center justify-between rounded-xl px-3 py-2 text-sm #{location == (params[:location].presence || locations.first) ? 'bg-sand font-semibold text-primary' : 'text-ink-soft hover:bg-sand/60'}" do %>
+                <span><%= location %></span>
+                <% if location == (params[:location].presence || locations.first) %>
+                  <%= icon "check", css: "h-4 w-4" %>
+                <% end %>
+              <% end %>
+            <% end %>
+          </div>
+        </details>
+      <% end %>
+
+      <% if logged_in? %>
+        <% if current_user.admin? %>
+          <%= link_to admin_path, class: "hidden items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-ink-soft transition hover:bg-sand hover:text-ink lg:inline-flex" do %>
+            <%= icon "layout-dashboard", css: "h-4 w-4" %>
+            <span>Admin</span>
+          <% end %>
+        <% end %>
+        <%= link_to profile_path, class: "hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-ink-soft transition hover:bg-sand hover:text-ink sm:inline-flex", "aria-label": "Profil #{current_user.name}" do %>
+          <span class="grid h-8 w-8 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary-deep"><%= current_user.name.to_s[0, 1].upcase %></span>
+          <span class="max-w-[120px] truncate"><%= current_user.name.to_s.split.first %></span>
+        <% end %>
+        <%= button_to logout_path, method: :delete, class: "hidden items-center gap-1.5 rounded-xl border border-line bg-parchment px-3 py-2 text-sm font-medium text-ink-soft transition hover:border-crimson hover:text-crimson sm:inline-flex", form: { class: "hidden sm:block" } do %>
+          <%= icon "log-out", css: "h-4 w-4" %>
+          <span>Keluar</span>
+        <% end %>
+      <% else %>
+        <%= link_to login_path, class: "hidden rounded-xl px-3.5 py-2 text-sm font-semibold text-ink-soft transition hover:text-primary sm:inline-flex" do %>Masuk<% end %>
+        <%= link_to register_path, class: "btn btn-primary btn-sm hidden sm:inline-flex" do %>
+          <%= icon "ticket", css: "h-4 w-4" %>
+          <span>Daftar</span>
+        <% end %>
+      <% end %>
+
+      <button type="button" id="mobile-menu-btn" class="grid h-10 w-10 place-items-center rounded-xl border border-line bg-parchment text-ink md:hidden" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+        <%= icon "menu", css: "h-5 w-5" %>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-parchment md:hidden">
+    <nav class="page-shell flex flex-col gap-1 py-4" aria-label="Navigasi seluler">
+      <%= link_to "Film", root_path(anchor: "film"), class: "rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand" %>
+      <%= link_to "Jadwal", showtimes_path, class: "rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand" %>
+      <%= link_to "Cara pesan", root_path(anchor: "cara-pesan"), class: "rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand" %>
+      <% if logged_in? %>
+        <%= link_to "Tiket saya", bookings_path, class: "rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand" %>
+        <%= link_to "Profil", profile_path, class: "rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand" %>
+        <% if current_user.admin? %>
+          <%= link_to "Dashboard admin", admin_path, class: "rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand" %>
+        <% end %>
+        <%= button_to logout_path, method: :delete, class: "w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-crimson" do %>Keluar<% end %>
+      <% else %>
+        <%= link_to "Masuk", login_path, class: "rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-soft hover:bg-sand" %>
+        <%= link_to "Daftar akun", register_path, class: "btn btn-primary mt-2 w-full" %>
+      <% end %>
+    </nav>
+  </div>
+</header>

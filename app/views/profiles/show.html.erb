@@ -1,0 +1,76 @@
+<% content_for :title, "Profil — Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <span class="eyebrow"><span class="eyebrow-line"></span>Profil saya</span>
+  <h1 class="section-title mt-3 text-ink">Halo, <em><%= @user.name.split.first %>.</em></h1>
+  <p class="mt-2 text-sm text-muted">Ringkasan akun dan riwayat pemesanan tiketmu.</p>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-[320px_1fr] lg:items-start">
+    <aside class="card p-6">
+      <div class="flex items-center gap-4">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-primary-soft font-display text-2xl text-primary-deep"><%= @user.name.to_s[0, 1].upcase %></span>
+        <div class="min-w-0">
+          <p class="truncate text-base font-semibold text-ink"><%= @user.name %></p>
+          <p class="truncate text-xs text-muted"><%= @user.email %></p>
+        </div>
+      </div>
+
+      <dl class="mt-6 flex flex-col gap-3 border-t border-line pt-5 text-sm">
+        <div class="flex items-center justify-between">
+          <dt class="text-muted">Peran</dt>
+          <dd><span class="chip <%= @user.admin? ? 'chip-gold' : 'chip-sand' %>"><%= @user.admin? ? "Admin" : "Customer" %></span></dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="text-muted">Total booking</dt>
+          <dd class="font-semibold text-ink"><%= @bookings.size %></dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="text-muted">Tiket lunas</dt>
+          <dd class="font-semibold text-ink"><%= @bookings.count(&:paid?) %></dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="text-muted">Bergabung</dt>
+          <dd class="font-semibold text-ink"><%= @user.created_at.strftime("%b %Y") %></dd>
+        </div>
+      </dl>
+
+      <div class="mt-6 flex flex-col gap-2 border-t border-line pt-5">
+        <%= link_to bookings_path, class: "btn btn-primary btn-block" do %>
+          <%= icon "ticket", css: "h-4 w-4" %> Tiket saya
+        <% end %>
+        <% if @user.admin? %>
+          <%= link_to admin_path, class: "btn btn-outline btn-block" do %>
+            <%= icon "layout-dashboard", css: "h-4 w-4" %> Dashboard admin
+          <% end %>
+        <% end %>
+        <%= button_to logout_path, method: :delete, class: "btn btn-ghost btn-block btn-sm" do %>
+          <%= icon "log-out", css: "h-4 w-4" %> Keluar
+        <% end %>
+      </div>
+    </aside>
+
+    <div>
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="font-display text-2xl text-ink">Riwayat pemesanan</h2>
+        <%= link_to "Lihat semua", bookings_path, class: "text-sm font-semibold text-primary hover:underline" %>
+      </div>
+
+      <% if @bookings.any? %>
+        <div class="mt-4 flex flex-col gap-4">
+          <% @bookings.first(5).each do |booking| %>
+            <%= render "shared/booking_card", booking: booking %>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="mt-4">
+          <%= render "shared/empty_state",
+                     title: "Belum ada riwayat",
+                     description: "Tiket yang kamu pesan akan tampil di sini.",
+                     icon_name: "ticket",
+                     link_text: "Cari film",
+                     link_path: root_path(anchor: "film") %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

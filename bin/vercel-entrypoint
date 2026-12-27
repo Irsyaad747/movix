@@ -1,0 +1,12 @@
+#!/bin/sh
+# Entrypoint untuk Vercel Container Runtime / Docker.
+# - Menjalankan migrasi database (db:prepare)
+# - Mengisi data demo HANYA jika database masih kosong (deploy pertama)
+# - Menjalankan Puma di PORT yang diberikan Vercel (default 80)
+set -e
+
+./bin/rails db:prepare
+
+./bin/rails runner 'load Rails.root.join("db/seeds.rb") if User.none?'
+
+exec ./bin/rails server -b 0.0.0.0 -p "${PORT:-80}"

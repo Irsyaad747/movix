@@ -1,0 +1,39 @@
+<%= form_with model: studio, class: "flex flex-col gap-5" do |form| %>
+  <% if studio.errors.any? %>
+    <div class="alert-error rounded-2xl px-4 py-3 text-sm font-medium">
+      <p class="font-semibold">Periksa kembali isian berikut:</p>
+      <ul class="mt-1 list-inside list-disc">
+        <% studio.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <%= form.label :name, "Nama studio", class: "form-label" %>
+      <%= form.text_field :name, class: "form-input", placeholder: "Studio 1", required: true %>
+    </div>
+
+    <div>
+      <%= form.label :location, "Lokasi bioskop", class: "form-label" %>
+      <%= form.text_field :location, class: "form-input", placeholder: "Setiabudi / Kemang / Blok M", list: "studio-locations", required: true %>
+      <datalist id="studio-locations">
+        <% cinema_locations.each do |location| %>
+          <option value="<%= location %>"></option>
+        <% end %>
+      </datalist>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= form.label :capacity, "Kapasitas kursi", class: "form-label" %>
+      <%= form.number_field :capacity, class: "form-input", min: 1, placeholder: "80", required: true %>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3 border-t border-line pt-5">
+    <%= form.submit studio.persisted? ? "Simpan perubahan" : "Tambah studio", class: "btn btn-primary" %>
+    <%= link_to "Batal", studios_path, class: "btn btn-ghost" %>
+  </div>
+<% end %>

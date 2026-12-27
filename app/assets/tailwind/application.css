@@ -1,0 +1,748 @@
+@import "tailwindcss";
+
+@source "../../views";
+@source "../../helpers";
+@source "../../javascript";
+
+/* =====================================================================
+   Movix design tokens — diadaptasi dari referensi visual "Layar Kita"
+   (palet krem hangat + terakota, tipografi DM Sans + DM Serif Display)
+   ===================================================================== */
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+
+  --color-cream: oklch(0.972 0.015 82);
+  --color-parchment: oklch(0.994 0.007 82);
+  --color-ink: oklch(0.25 0.036 32);
+  --color-ink-soft: oklch(0.42 0.035 32);
+  --color-muted: oklch(0.52 0.028 42);
+  --color-line: oklch(0.88 0.025 75);
+  --color-sand: oklch(0.929 0.028 78);
+  --color-linen: oklch(0.947 0.017 80);
+  --color-primary: oklch(0.49 0.16 28);
+  --color-primary-deep: oklch(0.41 0.14 28);
+  --color-primary-soft: oklch(0.94 0.035 35);
+  --color-gold: oklch(0.8 0.13 75);
+  --color-night: oklch(0.225 0.04 29);
+  --color-night-soft: oklch(0.31 0.045 30);
+  --color-moss: oklch(0.42 0.09 150);
+  --color-moss-soft: oklch(0.94 0.035 150);
+  --color-amber: oklch(0.5 0.11 70);
+  --color-amber-soft: oklch(0.95 0.05 85);
+  --color-crimson: oklch(0.5 0.17 28);
+  --color-blush: oklch(0.94 0.03 25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .page-shell {
+    width: min(1240px, calc(100% - 3rem));
+    margin-inline: auto;
+  }
+
+  @media (min-width: 768px) {
+    .page-shell {
+      width: min(1240px, calc(100% - 88px));
+    }
+  }
+
+  /* ---------- Top strip, header, footer ---------- */
+  .top-strip {
+    display: flex;
+    align-items: center;
+    height: 35px;
+    background: var(--color-night);
+    color: oklch(0.93 0.02 82);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in oklab, var(--color-cream) 88%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent);
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 0.9rem;
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 10px 22px -12px color-mix(in oklab, var(--color-primary) 75%, transparent);
+  }
+
+  .site-footer {
+    margin-top: auto;
+    background: var(--color-night);
+    color: oklch(0.93 0.02 82);
+  }
+
+  /* ---------- Typography helpers ---------- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .eyebrow-line {
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .display-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  .display-title em {
+    font-style: italic;
+    color: var(--color-primary);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.9rem, 6.2vw, 5.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--color-primary);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--color-primary);
+  }
+
+  /* ---------- Buttons & pills ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 14px 28px -18px color-mix(in oklab, var(--color-primary) 85%, transparent);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-primary-deep);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--color-line);
+    background: var(--color-parchment);
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink-soft);
+  }
+
+  .btn-ghost:hover {
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+
+  .btn-danger {
+    background: var(--color-blush);
+    color: var(--color-crimson);
+    border: 1px solid color-mix(in oklab, var(--color-crimson) 22%, transparent);
+  }
+
+  .btn-danger:hover {
+    background: color-mix(in oklab, var(--color-blush) 82%, var(--color-crimson));
+  }
+
+  .btn-sm {
+    padding: 0.55rem 0.95rem;
+    font-size: 0.8rem;
+    border-radius: 0.65rem;
+  }
+
+  .btn-lg {
+    padding: 1rem 1.8rem;
+    font-size: 0.98rem;
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .chip-sand {
+    background: var(--color-sand);
+    color: var(--color-ink-soft);
+  }
+
+  .chip-night {
+    background: color-mix(in oklab, var(--color-night) 82%, transparent);
+    color: #fff;
+    backdrop-filter: blur(6px);
+  }
+
+  .chip-gold {
+    background: var(--color-gold);
+    color: var(--color-night);
+  }
+
+  .chip-primary {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-deep);
+  }
+
+  /* ---------- Cards & forms ---------- */
+  .card {
+    background: var(--color-parchment);
+    border: 1px solid var(--color-line);
+    border-radius: 1.4rem;
+    box-shadow: 0 1px 2px rgb(60 30 20 / 4%);
+  }
+
+  .form-label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-soft);
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.8rem;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 0.93rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-input::placeholder {
+    color: color-mix(in oklab, var(--color-muted) 70%, transparent);
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 16%, transparent);
+  }
+
+  .flash-notice {
+    border: 1px solid color-mix(in oklab, var(--color-moss) 25%, transparent);
+    background: var(--color-moss-soft);
+    color: var(--color-moss);
+  }
+
+  .flash-alert {
+    border: 1px solid color-mix(in oklab, var(--color-crimson) 25%, transparent);
+    background: var(--color-blush);
+    color: var(--color-crimson);
+  }
+
+  .alert-error {
+    border: 1px solid color-mix(in oklab, var(--color-crimson) 25%, transparent);
+    background: var(--color-blush);
+    color: var(--color-crimson);
+  }
+
+  /* ---------- Hero ---------- */
+  .featured-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 560px;
+    border-radius: 1.75rem;
+    background: var(--color-night);
+    color: #fff;
+    box-shadow: 0 40px 70px -48px color-mix(in oklab, var(--color-night) 80%, transparent);
+  }
+
+  .featured-card img.featured-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .featured-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(20 10 8 / 8%) 0%, rgb(20 10 8 / 12%) 38%, rgb(20 10 8 / 88%) 100%);
+  }
+
+  /* ---------- Quick facts ---------- */
+  .quick-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.4rem;
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .quick-fact-icon {
+    display: grid;
+    place-items: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    flex: none;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-parchment);
+    color: var(--color-primary);
+  }
+
+  .quick-fact-divider {
+    width: 1px;
+    height: 2.6rem;
+    background: var(--color-line);
+  }
+
+  /* ---------- Filter bar & schedule ---------- */
+  .category-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .category-tab:hover {
+    background: var(--color-sand);
+  }
+
+  .category-tab.selected {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 8px 20px -12px color-mix(in oklab, var(--color-primary) 80%, transparent);
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 240px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-parchment);
+    color: var(--color-muted);
+  }
+
+  .search-box input {
+    width: 100%;
+    background: transparent;
+    font-size: 0.88rem;
+    color: var(--color-ink);
+    outline: none;
+  }
+
+  .search-box kbd {
+    padding: 0.02rem 0.4rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.35rem;
+    font-size: 0.68rem;
+    color: var(--color-muted);
+    background: #fff;
+  }
+
+  .date-strip {
+    display: flex;
+    gap: 0.65rem;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+  }
+
+  .date-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .date-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    min-width: 82px;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-parchment);
+    color: var(--color-muted);
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .date-option span,
+  .date-option small {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .date-option strong {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.55rem;
+    line-height: 1;
+    color: var(--color-ink);
+  }
+
+  .date-option:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .date-option.selected {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: oklch(0.95 0.02 80);
+  }
+
+  .date-option.selected strong {
+    color: #fff;
+  }
+
+  /* ---------- Movie cards ---------- */
+  .movie-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--color-parchment);
+    border: 1px solid var(--color-line);
+    border-radius: 1.4rem;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .movie-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 46px -30px color-mix(in oklab, var(--color-night) 55%, transparent);
+  }
+
+  .movie-poster-wrap {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--color-night);
+  }
+
+  .movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .movie-card:hover .movie-poster {
+    transform: scale(1.04);
+  }
+
+  .poster-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(20 10 8 / 38%) 0%, transparent 30%, transparent 66%, rgb(20 10 8 / 60%) 100%);
+    pointer-events: none;
+  }
+
+  .poster-badge {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.2;
+    backdrop-filter: blur(6px);
+  }
+
+  .showtime-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.32rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .showtime-chip:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  /* ---------- Steps ---------- */
+  .step-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.15rem;
+    background: var(--color-parchment);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .step-row:hover {
+    border-color: color-mix(in oklab, var(--color-primary) 55%, var(--color-line));
+    transform: translateX(3px);
+  }
+
+  .step-number {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1;
+    color: color-mix(in oklab, var(--color-primary) 75%, var(--color-ink));
+    min-width: 2rem;
+  }
+
+  .step-icon {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex: none;
+    border-radius: 0.85rem;
+    background: var(--color-sand);
+    color: var(--color-primary-deep);
+  }
+
+  /* ---------- Booking & seats ---------- */
+  .screen-curve {
+    position: relative;
+    width: min(540px, 84%);
+    height: 38px;
+    margin-inline: auto;
+    border-top: 6px solid var(--color-primary);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    box-shadow: 0 -14px 28px -18px color-mix(in oklab, var(--color-primary) 65%, transparent);
+  }
+
+  .screen-curve span {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    color: var(--color-muted);
+  }
+
+  .seat-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .seat-row-label {
+    width: 1.1rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-muted);
+    text-align: center;
+    flex: none;
+  }
+
+  .seat {
+    display: grid;
+    place-items: center;
+    width: clamp(1.4rem, 4.4vw, 2.05rem);
+    height: clamp(1.4rem, 4.4vw, 2.05rem);
+    flex: none;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: #fff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .seat:hover:not(.booked):not(.selected) {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .seat.selected {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 8px 16px -8px color-mix(in oklab, var(--color-primary) 70%, transparent);
+  }
+
+  .seat.booked {
+    background: var(--color-linen);
+    border-color: var(--color-line);
+    color: color-mix(in oklab, var(--color-muted) 55%, transparent);
+    cursor: not-allowed;
+  }
+
+  .seat-legend-dot {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 0.3rem;
+    border: 1px solid var(--color-line);
+  }
+
+  /* ---------- Admin tables ---------- */
+  .table-warm {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .table-warm th {
+    padding: 0.85rem 1rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    text-align: left;
+    border-bottom: 1px solid var(--color-line);
+    white-space: nowrap;
+  }
+
+  .table-warm td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-line) 65%, transparent);
+    vertical-align: middle;
+  }
+
+  .table-warm tr:last-child td {
+    border-bottom: none;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: var(--color-parchment);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

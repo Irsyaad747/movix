@@ -1,0 +1,57 @@
+<% content_for :title, "Kelola Studio — Admin Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Admin</span>
+      <h1 class="section-title mt-3 text-ink">Kelola <em>studio.</em></h1>
+      <p class="mt-2 text-sm text-muted"><%= @studios.size %> studio di <%= @studios.map(&:location).uniq.size %> lokasi bioskop.</p>
+    </div>
+    <%= link_to new_studio_path, class: "btn btn-primary self-start sm:self-auto" do %>
+      <%= icon "plus", css: "h-4 w-4" %> Tambah studio
+    <% end %>
+  </div>
+
+  <% if @studios.any? %>
+    <div class="table-wrap mt-7">
+      <table class="table-warm">
+        <thead>
+          <tr>
+            <th>Studio</th>
+            <th>Lokasi</th>
+            <th>Kapasitas</th>
+            <th>Jumlah jadwal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @studios.each do |studio| %>
+            <tr>
+              <td class="font-semibold text-ink"><%= studio.name %></td>
+              <td><span class="chip chip-sand"><%= icon "map-pin", css: "h-3 w-3" %> <%= studio.location %></span></td>
+              <td><%= studio.capacity %> kursi</td>
+              <td><%= studio.showtimes.count %></td>
+              <td>
+                <div class="flex flex-wrap items-center justify-end gap-2">
+                  <%= link_to "Lihat", studio_path(studio), class: "btn btn-outline btn-sm" %>
+                  <%= link_to "Edit", edit_studio_path(studio), class: "btn btn-outline btn-sm" %>
+                  <%= button_to "Hapus", studio_path(studio), method: :delete, class: "btn btn-danger btn-sm",
+                                form: { data: { turbo_confirm: "Hapus studio #{studio.name}?" } } %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="mt-7">
+      <%= render "shared/empty_state",
+                 title: "Belum ada studio",
+                 description: "Tambahkan studio agar jadwal tayang bisa dibuat.",
+                 icon_name: "building",
+                 link_text: "Tambah studio",
+                 link_path: new_studio_path %>
+    </div>
+  <% end %>
+</section>

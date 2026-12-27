@@ -1,0 +1,17 @@
+admin:
+  name: Admin Movix
+  email: admin@movix.test
+  password_digest: <%= BCrypt::Password.create("password123", cost: 4) %>
+  role: 1
+
+customer:
+  name: Demo Customer
+  email: demo@movix.test
+  password_digest: <%= BCrypt::Password.create("password123", cost: 4) %>
+  role: 0
+
+other:
+  name: Other Customer
+  email: other@movix.test
+  password_digest: <%= BCrypt::Password.create("password123", cost: 4) %>
+  role: 0

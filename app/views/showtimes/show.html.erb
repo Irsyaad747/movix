@@ -1,0 +1,33 @@
+<% content_for :title, "Jadwal — Admin Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Admin</span>
+      <h1 class="section-title mt-3 text-ink">Kelola <em>jadwal.</em></h1>
+      <p class="mt-2 text-sm text-muted"><%= @showtime.movie.title %> &middot; <%= @showtime.studio.name %> &middot; <%= @showtime.studio.location %></p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <%= link_to "Edit jadwal", edit_showtime_path(@showtime), class: "btn btn-outline btn-sm" %>
+      <%= button_to "Generate kursi (80)", generate_seats_showtime_path(@showtime), method: :post, class: "btn btn-primary btn-sm" %>
+    </div>
+  </div>
+
+  <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <%= render "shared/stats_card", title: "Tanggal", value: short_date(@showtime.show_date) %>
+    <%= render "shared/stats_card", title: "Jam", value: showtime_time(@showtime) %>
+    <%= render "shared/stats_card", title: "Harga", value: rupiah(@showtime.price) %>
+    <%= render "shared/stats_card", title: "Kursi tersedia", value: "#{@showtime.seats_available}/#{@showtime.seats.count}" %>
+  </div>
+
+  <div class="mt-7">
+    <%= render "shared/empty_state",
+               title: "Peta kursi",
+               description: "Kursi tersedia ditampilkan di halaman pilih kursi. Bagikan tautan ini ke pelanggan.",
+               icon_name: "ticket" %>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <%= link_to "Buka halaman pilih kursi", select_seats_showtime_path(@showtime), class: "btn btn-outline btn-sm" %>
+      <%= button_to "Hapus jadwal", showtime_path(@showtime), method: :delete, class: "btn btn-danger btn-sm", form: { data: { turbo_confirm: "Hapus jadwal ini beserta kursi dan bookingnya?" } } %>
+    </div>
+  </div>
+</section>

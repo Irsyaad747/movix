@@ -1,0 +1,244 @@
+<% content_for :title, "Movix — Bioskop & Ruang Cerita" %>
+
+<section class="page-shell grid gap-10 pt-10 pb-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:pt-16 lg:pb-16">
+  <div class="flex flex-col items-start">
+    <span class="eyebrow">
+      <span class="eyebrow-line"></span>
+      Bioskop &amp; ruang cerita
+    </span>
+
+    <h1 class="hero-title mt-5 text-ink">
+      Cerita hebat,<br>
+      <em>layar terbaik.</em>
+    </h1>
+
+    <p class="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+      Pilih film, tentukan jadwal, dan pesan kursi favoritmu dalam hitungan detik.
+      Movix merangkum semua layar dan studio pilihan di satu tempat.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <%= link_to root_path(anchor: "film"), class: "btn btn-primary btn-lg" do %>
+        Pesan tiket sekarang
+        <%= icon "arrow-right", css: "h-4 w-4" %>
+      <% end %>
+      <%= link_to showtimes_path, class: "btn btn-outline btn-lg" do %>
+        <%= icon "calendar", css: "h-4 w-4 text-primary" %>
+        Lihat jadwal
+      <% end %>
+    </div>
+
+    <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-7">
+      <div>
+        <dt class="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-muted">Film pilihan</dt>
+        <dd class="mt-1 font-display text-3xl text-ink"><%= Movie.now_showing.count %>+</dd>
+      </div>
+      <div>
+        <dt class="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-muted">Lokasi bioskop</dt>
+        <dd class="mt-1 font-display text-3xl text-ink"><%= cinema_locations.size %></dd>
+      </div>
+      <div>
+        <dt class="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-muted">Mulai dari</dt>
+        <dd class="mt-1 font-display text-3xl text-primary"><%= rupiah(Showtime.minimum(:price) || 45_000) %></dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="featured-card">
+    <% if @featured_movie %>
+      <%= image_tag movie_poster_path(@featured_movie), alt: "Poster #{@featured_movie.title}", class: "featured-image", loading: "eager" %>
+      <div class="featured-shade"></div>
+
+      <div class="relative z-10 flex h-full min-h-[560px] flex-col justify-between p-7 sm:p-9">
+        <div class="flex items-center justify-between gap-3">
+          <span class="chip chip-gold">
+            <%= icon "star", css: "h-3 w-3" %>
+            Sedang tayang
+          </span>
+          <% if @featured_movie.imdb_rating.present? %>
+            <span class="chip chip-night">
+              <%= icon "star", css: "h-3 w-3 text-gold" %>
+              <%= number_with_precision(@featured_movie.imdb_rating, precision: 1, separator: ",") %>
+            </span>
+          <% end %>
+        </div>
+
+        <div>
+          <p class="eyebrow text-gold">
+            <span class="eyebrow-line"></span>
+            <%= @featured_movie.genre %> &middot; <%= runtime_label(@featured_movie.duration) %>
+          </p>
+          <h2 class="display-title mt-3 text-4xl text-white sm:text-5xl">
+            <%= @featured_movie.title %>
+          </h2>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-white/75">
+            <%= @featured_movie.tagline.presence || @featured_movie.description.to_s.truncate(120) %>
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <% if @featured_showtime %>
+              <%= link_to select_seats_showtime_path(@featured_showtime), class: "btn btn-primary" do %>
+                <%= icon "ticket", css: "h-4 w-4" %>
+                Pesan tiket
+              <% end %>
+              <span class="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
+                <%= @featured_showtime.studio.location %> &middot; <%= short_date(@featured_showtime.show_date) %> &middot; <%= showtime_time(@featured_showtime) %>
+              </span>
+            <% end %>
+            <%= link_to "Detail film", movie_path(@featured_movie), class: "btn btn-ghost text-white hover:bg-white/10 hover:text-white" %>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <div class="grid h-full min-h-[560px] place-items-center p-10 text-center text-white/70">
+        Belum ada film yang tayang.
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section class="page-shell">
+  <div class="quick-facts">
+    <div class="flex items-center gap-3">
+      <span class="quick-fact-icon"><%= icon "ticket", css: "h-5 w-5" %></span>
+      <div>
+        <p class="text-sm font-semibold text-ink">Pilih kursi favorit</p>
+        <p class="text-xs text-muted">Peta kursi real-time tiap studio</p>
+      </div>
+    </div>
+    <span class="quick-fact-divider hidden sm:block"></span>
+    <div class="flex items-center gap-3">
+      <span class="quick-fact-icon"><%= icon "credit-card", css: "h-5 w-5" %></span>
+      <div>
+        <p class="text-sm font-semibold text-ink">Pembayaran aman</p>
+        <p class="text-xs text-muted">QRIS, transfer bank, e-wallet via Midtrans</p>
+      </div>
+    </div>
+    <span class="quick-fact-divider hidden sm:block"></span>
+    <div class="flex items-center gap-3">
+      <span class="quick-fact-icon"><%= icon "shield", css: "h-5 w-5" %></span>
+      <div>
+        <p class="text-sm font-semibold text-ink">E-tiket instan</p>
+        <p class="text-xs text-muted">Tiket langsung aktif setelah bayar</p>
+      </div>
+    </div>
+    <span class="quick-fact-divider hidden lg:block"></span>
+    <div class="flex items-center gap-3">
+      <span class="quick-fact-icon"><%= icon "map-pin", css: "h-5 w-5" %></span>
+      <div>
+        <p class="text-sm font-semibold text-ink"><%= @location %></p>
+        <p class="text-xs text-muted">Lokasi bioskop terpilih</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="film" class="page-shell scroll-mt-28 py-14 sm:py-16">
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Sedang tayang</span>
+      <h2 class="section-title mt-3 text-ink">Pilih <em>ceritamu.</em></h2>
+    </div>
+
+    <form action="<%= root_path %>" method="get" class="flex flex-wrap items-center gap-2.5">
+      <input type="hidden" name="location" value="<%= @location %>">
+      <input type="hidden" name="date" value="<%= @selected_date.iso8601 %>">
+      <% if @selected_genre.present? %>
+        <input type="hidden" name="genre" value="<%= @selected_genre %>">
+      <% end %>
+      <label class="search-box" for="movie-search">
+        <%= icon "search", css: "h-4 w-4 shrink-0" %>
+        <input id="movie-search" type="search" name="q" value="<%= @search %>" placeholder="Cari judul film..." autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+    </form>
+  </div>
+
+  <div class="mt-7 flex flex-wrap items-center gap-2">
+    <%= link_to "Semua film", root_path(location: @location, date: @selected_date.iso8601, q: @search.presence, anchor: "film"),
+                class: "category-tab #{@selected_genre.blank? ? 'selected' : ''}" %>
+    <% @genres.each do |genre| %>
+      <%= link_to genre, root_path(location: @location, date: @selected_date.iso8601, genre: genre, q: @search.presence, anchor: "film"),
+                  class: "category-tab #{@selected_genre == genre ? 'selected' : ''}" %>
+    <% end %>
+  </div>
+
+  <div class="mt-8">
+    <p class="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-muted">Pilih tanggal</p>
+    <div class="date-strip mt-3">
+      <% @dates.each do |date| %>
+        <%= link_to root_path(location: @location, date: date.iso8601, genre: @selected_genre.presence, q: @search.presence, anchor: "film"),
+                    class: "date-option #{date == @selected_date ? 'selected' : ''}" do %>
+          <span><%= day_label(date) %></span>
+          <strong><%= date.day %></strong>
+          <small><%= month_label(date) %></small>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @movies.any? %>
+    <div class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <% @movies.each do |movie| %>
+        <%= render "shared/movie_card", movie: movie, showtimes: @showtimes_by_movie[movie.id] || [] %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="mt-9">
+      <%= render "shared/empty_state",
+                 title: "Film tidak ditemukan",
+                 description: "Coba kata kunci lain atau pilih genre yang berbeda.",
+                 icon_name: "search",
+                 link_text: "Reset filter",
+                 link_path: root_path(location: @location, date: @selected_date.iso8601, anchor: "film") %>
+    </div>
+  <% end %>
+</section>
+
+<section id="cara-pesan" class="scroll-mt-28 border-y border-line bg-linen py-16 sm:py-20">
+  <div class="page-shell grid gap-10 lg:grid-cols-[0.9fr_1fr] lg:items-start lg:gap-16">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Cara pesan</span>
+      <h2 class="section-title mt-3 text-ink">Tiga langkah, lalu <em>mulai cerita.</em></h2>
+      <p class="mt-4 max-w-md text-sm leading-relaxed text-muted">
+        Tanpa antre, tanpa ribet. Semua proses pemesanan tiket di Movix dirancang
+        agar kamu bisa fokus pada satu hal: ceritanya.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <%= link_to root_path(anchor: "film"), class: "btn btn-primary" do %>
+          Mulai pilih film <%= icon "arrow-right", css: "h-4 w-4" %>
+        <% end %>
+        <% unless logged_in? %>
+          <%= link_to "Buat akun", register_path, class: "btn btn-outline" %>
+        <% end %>
+      </div>
+    </div>
+
+    <ol class="flex flex-col gap-3.5">
+      <li class="step-row">
+        <span class="step-number">01</span>
+        <span class="step-icon"><%= icon "film", css: "h-5 w-5" %></span>
+        <div class="min-w-0 flex-1">
+          <h3 class="text-base font-semibold text-ink">Pilih film &amp; jadwal</h3>
+          <p class="text-sm text-muted">Tentukan film, bioskop, tanggal, dan jam tayang yang sesuai.</p>
+        </div>
+      </li>
+      <li class="step-row">
+        <span class="step-number">02</span>
+        <span class="step-icon"><%= icon "ticket", css: "h-5 w-5" %></span>
+        <div class="min-w-0 flex-1">
+          <h3 class="text-base font-semibold text-ink">Pilih kursi favoritmu</h3>
+          <p class="text-sm text-muted">Pilih hingga 4 kursi sekaligus dari peta kursi studio.</p>
+        </div>
+      </li>
+      <li class="step-row">
+        <span class="step-number">03</span>
+        <span class="step-icon"><%= icon "credit-card", css: "h-5 w-5" %></span>
+        <div class="min-w-0 flex-1">
+          <h3 class="text-base font-semibold text-ink">Bayar &amp; bawa tiketmu</h3>
+          <p class="text-sm text-muted">Selesaikan pembayaran di Midtrans, e-tiket langsung aktif.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

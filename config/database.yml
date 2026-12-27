@@ -1,0 +1,22 @@
+# SQLite is used for local development and tests (zero setup).
+# Production uses PostgreSQL on Supabase through DATABASE_URL.
+default: &default
+  adapter: sqlite3
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+development:
+  <<: *default
+  database: storage/development.sqlite3
+
+test:
+  <<: *default
+  database: storage/test.sqlite3
+
+production:
+  primary:
+    adapter: postgresql
+    url: <%= ENV["DATABASE_URL"] %>
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 3 } %>
+    prepared_statements: false
+    sslmode: <%= ENV.fetch("PGSSLMODE", "require") %>

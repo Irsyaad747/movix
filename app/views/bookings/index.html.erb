@@ -1,0 +1,31 @@
+<% content_for :title, "Tiket Saya — Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Tiket saya</span>
+      <h1 class="section-title mt-3 text-ink">Cerita yang <em>kamu bawa pulang.</em></h1>
+      <p class="mt-2 text-sm text-muted">Semua pemesanan tiket dan status pembayarannya ada di sini.</p>
+    </div>
+    <%= link_to root_path(anchor: "film"), class: "btn btn-primary self-start sm:self-auto" do %>
+      <%= icon "plus", css: "h-4 w-4" %> Pesan tiket baru
+    <% end %>
+  </div>
+
+  <% if @bookings.any? %>
+    <div class="mt-8 flex flex-col gap-4">
+      <% @bookings.each do |booking| %>
+        <%= render "shared/booking_card", booking: booking, show_user: current_user.admin? %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="mt-8">
+      <%= render "shared/empty_state",
+                 title: "Belum ada tiket",
+                 description: "Kamu belum memesan tiket apa pun. Yuk, pilih film pertamamu!",
+                 icon_name: "ticket",
+                 link_text: "Lihat film yang tayang",
+                 link_path: root_path(anchor: "film") %>
+    </div>
+  <% end %>
+</section>

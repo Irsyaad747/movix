@@ -1,0 +1,11 @@
+<% content_for :title, "Tambah Studio — Admin Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <span class="eyebrow"><span class="eyebrow-line"></span>Admin</span>
+  <h1 class="section-title mt-3 text-ink">Tambah <em>studio.</em></h1>
+  <p class="mt-2 text-sm text-muted">Studio baru akan tersedia sebagai pilihan saat membuat jadwal tayang.</p>
+
+  <div class="card mt-7 max-w-2xl p-6 sm:p-8">
+    <%= render "form", studio: @studio %>
+  </div>
+</section>

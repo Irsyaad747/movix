@@ -1,0 +1,108 @@
+<% content_for :title, "#{@movie.title} — Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <%= link_to root_path(anchor: "film"), class: "inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition hover:text-primary" do %>
+    <%= icon "arrow-right", css: "h-4 w-4 rotate-180" %>
+    Kembali ke daftar film
+  <% end %>
+
+  <div class="mt-6 grid gap-8 lg:grid-cols-[340px_1fr] lg:items-start lg:gap-12">
+    <div class="movie-card mx-auto w-full max-w-[340px] overflow-hidden">
+      <div class="movie-poster-wrap">
+        <%= image_tag movie_poster_path(@movie), alt: "Poster #{@movie.title}", class: "movie-poster" %>
+        <div class="poster-shade"></div>
+        <span class="poster-badge left-3 top-3 bg-cream/90 text-ink"><%= @movie.genre %></span>
+        <% if @movie.imdb_rating.present? %>
+          <span class="poster-badge right-3 top-3 bg-gold text-night">
+            <%= icon "star", css: "h-3 w-3" %>
+            <%= number_with_precision(@movie.imdb_rating, precision: 1, separator: ",") %>
+          </span>
+        <% end %>
+      </div>
+    </div>
+
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="chip chip-primary"><%= @movie.genre %></span>
+        <span class="chip chip-sand"><%= @movie.age_rating.presence || "13+" %></span>
+        <span class="chip <%= @movie.now_showing? ? 'bg-moss-soft text-moss' : 'bg-amber-soft text-amber' %>">
+          <%= @movie.now_showing? ? "Sedang tayang" : "Segera tayang" %>
+        </span>
+      </div>
+
+      <h1 class="mt-4 font-display text-4xl leading-tight text-ink sm:text-5xl"><%= @movie.title %></h1>
+      <% if @movie.tagline.present? %>
+        <p class="mt-3 text-lg italic text-muted"><%= @movie.tagline %></p>
+      <% end %>
+
+      <div class="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-y border-line py-5">
+        <div>
+          <p class="text-[0.64rem] font-bold uppercase tracking-[0.16em] text-muted">Durasi</p>
+          <p class="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-ink">
+            <%= icon "clock", css: "h-4 w-4 text-primary" %> <%= runtime_label(@movie.duration) %>
+          </p>
+        </div>
+        <div>
+          <p class="text-[0.64rem] font-bold uppercase tracking-[0.16em] text-muted">Rating</p>
+          <p class="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-ink">
+            <%= icon "star", css: "h-4 w-4 text-primary" %>
+            <%= @movie.imdb_rating.present? ? number_with_precision(@movie.imdb_rating, precision: 1, separator: ",") : "-" %> / 10
+          </p>
+        </div>
+        <% if @movie.release_date.present? %>
+          <div>
+            <p class="text-[0.64rem] font-bold uppercase tracking-[0.16em] text-muted">Rilis</p>
+            <p class="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-ink">
+              <%= icon "calendar", css: "h-4 w-4 text-primary" %> <%= full_date(@movie.release_date) %>
+            </p>
+          </div>
+        <% end %>
+      </div>
+
+      <p class="mt-6 max-w-2xl text-[0.95rem] leading-relaxed text-ink-soft"><%= @movie.description %></p>
+
+      <% if (trailer_url = safe_external_url(@movie.trailer_url)) %>
+        <%= link_to trailer_url, target: "_blank", rel: "noopener noreferrer", class: "btn btn-outline btn-sm mt-5" do %>
+          Tonton trailer <%= icon "arrow-right", css: "h-3.5 w-3.5" %>
+        <% end %>
+      <% end %>
+
+      <div id="jadwal" class="mt-10">
+        <span class="eyebrow"><span class="eyebrow-line"></span>Jadwal tayang</span>
+        <h2 class="mt-2 font-display text-3xl text-ink">Pilih <em class="text-primary">waktu nontonmu.</em></h2>
+
+        <% if @showtimes_by_date.any? %>
+          <div class="mt-5 flex flex-col gap-5">
+            <% @showtimes_by_date.each do |date, showtimes| %>
+              <div class="card p-5">
+                <p class="text-sm font-semibold text-ink">
+                  <%= full_date(date) %>
+                  <% if date == Date.current %>
+                    <span class="chip chip-primary ml-2">Hari ini</span>
+                  <% end %>
+                </p>
+                <div class="mt-3 flex flex-wrap gap-2.5">
+                  <% showtimes.each do |showtime| %>
+                    <%= link_to select_seats_showtime_path(showtime), class: "showtime-chip flex items-center gap-2 !px-3.5 !py-2" do %>
+                      <span><%= showtime_time(showtime) %></span>
+                      <span class="text-[0.68rem] font-medium opacity-70"><%= showtime.studio.name %> &middot; <%= showtime.studio.location %></span>
+                    <% end %>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="mt-5">
+            <%= render "shared/empty_state",
+                       title: "Belum ada jadwal",
+                       description: "Jadwal tayang untuk film ini belum tersedia. Cek kembali nanti, ya.",
+                       icon_name: "calendar",
+                       link_text: "Lihat film lain",
+                       link_path: root_path(anchor: "film") %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

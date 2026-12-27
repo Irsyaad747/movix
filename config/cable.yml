@@ -1,0 +1,10 @@
+# Action Cable tidak dipakai untuk fitur apa pun di Movix, tetapi Rails
+# memuatnya secara default. Adapter async cukup untuk memenuhi konfigurasi.
+development:
+  adapter: async
+
+test:
+  adapter: test
+
+production:
+  adapter: async

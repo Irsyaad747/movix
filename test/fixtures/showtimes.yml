@@ -1,0 +1,34 @@
+today_niskala:
+  movie: niskala
+  studio: setiabudi
+  show_date: <%= Date.current.iso8601 %>
+  show_time: <%= Time.zone.parse("2000-01-01 19:40").utc.strftime("%Y-%m-%d %H:%M:%S") %>
+  price: 50000
+
+today_niskala_afternoon:
+  movie: niskala
+  studio: setiabudi
+  show_date: <%= Date.current.iso8601 %>
+  show_time: <%= Time.zone.parse("2000-01-01 16:25").utc.strftime("%Y-%m-%d %H:%M:%S") %>
+  price: 45000
+
+today_senja_setiabudi:
+  movie: senja
+  studio: setiabudi
+  show_date: <%= Date.current.iso8601 %>
+  show_time: <%= Time.zone.parse("2000-01-01 13:10").utc.strftime("%Y-%m-%d %H:%M:%S") %>
+  price: 50000
+
+day3_senja:
+  movie: senja
+  studio: kemang
+  show_date: <%= (Date.current + 2.days).iso8601 %>
+  show_time: <%= Time.zone.parse("2000-01-01 18:10").utc.strftime("%Y-%m-%d %H:%M:%S") %>
+  price: 45000
+
+past_komet:
+  movie: komet
+  studio: setiabudi
+  show_date: <%= (Date.current - 3.days).iso8601 %>
+  show_time: <%= Time.zone.parse("2000-01-01 14:00").utc.strftime("%Y-%m-%d %H:%M:%S") %>
+  price: 50000

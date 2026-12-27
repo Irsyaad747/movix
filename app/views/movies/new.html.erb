@@ -1,0 +1,11 @@
+<% content_for :title, "Tambah Film — Admin Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <span class="eyebrow"><span class="eyebrow-line"></span>Admin</span>
+  <h1 class="section-title mt-3 text-ink">Tambah <em>film baru.</em></h1>
+  <p class="mt-2 text-sm text-muted">Lengkapi metadata film agar tampil rapi di kartu beranda.</p>
+
+  <div class="card mt-7 p-6 sm:p-8">
+    <%= render "form", movie: @movie %>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+setiabudi:
+  name: Studio 1
+  location: Setiabudi
+  capacity: 80
+
+kemang:
+  name: Studio 2
+  location: Kemang
+  capacity: 80

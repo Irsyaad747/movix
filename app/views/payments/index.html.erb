@@ -1,0 +1,62 @@
+<% content_for :title, "Pembayaran — Movix" %>
+
+<section class="page-shell py-10 sm:py-14">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Pembayaran</span>
+      <h1 class="section-title mt-3 text-ink">Riwayat <em>pembayaran.</em></h1>
+      <p class="mt-2 text-sm text-muted">Semua transaksi tiket dan status pembayarannya.</p>
+    </div>
+    <%= link_to bookings_path, class: "btn btn-outline self-start sm:self-auto" do %>
+      <%= icon "ticket", css: "h-4 w-4" %> Tiket saya
+    <% end %>
+  </div>
+
+  <% if @payments.any? %>
+    <div class="table-wrap mt-8">
+      <table class="table-warm">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Film</th>
+            <% if current_user.admin? %><th>Pelanggan</th><% end %>
+            <th>Metode</th>
+            <th>Nominal</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @payments.each do |payment| %>
+            <% booking = payment.booking %>
+            <tr>
+              <td class="font-mono text-xs font-semibold text-ink"><%= payment.order_id.presence || booking.booking_code %></td>
+              <td>
+                <span class="font-semibold text-ink"><%= booking.showtime.movie.title %></span>
+                <span class="block text-xs text-muted"><%= short_date(booking.showtime.show_date) %> &middot; <%= showtime_time(booking.showtime) %> &middot; <%= booking.showtime.studio.location %></span>
+              </td>
+              <% if current_user.admin? %>
+                <td><%= booking.user.name %></td>
+              <% end %>
+              <td><%= payment_method_label(payment.payment_method) %></td>
+              <td class="font-semibold text-ink"><%= rupiah(payment.amount) %></td>
+              <td><span class="chip <%= status_badge_class(payment.status) %>"><%= status_label(payment.status) %></span></td>
+              <td>
+                <%= link_to "Detail", payment_path(payment), class: "btn btn-outline btn-sm" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="mt-8">
+      <%= render "shared/empty_state",
+                 title: "Belum ada pembayaran",
+                 description: "Riwayat pembayaran akan muncul setelah kamu memesan tiket.",
+                 icon_name: "credit-card",
+                 link_text: "Pilih film",
+                 link_path: root_path(anchor: "film") %>
+    </div>
+  <% end %>
+</section>

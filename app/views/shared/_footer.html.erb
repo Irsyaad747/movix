@@ -1,0 +1,19 @@
+<footer class="site-footer">
+  <div class="page-shell flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+    <div class="flex items-center gap-3">
+      <span class="brand-mark"><%= icon "film", css: "h-5 w-5" %></span>
+      <span class="flex flex-col leading-tight">
+        <span class="text-sm font-bold tracking-[0.18em]">MOVIX</span>
+        <span class="text-[0.68rem] text-white/60">bioskop &amp; ruang cerita</span>
+      </span>
+    </div>
+
+    <p class="text-sm text-white/65">Temukan cerita yang ingin kamu bawa pulang.</p>
+
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/50">
+      <span>&copy; <%= Time.current.year %> Movix</span>
+      <span class="hidden h-3 w-px bg-white/20 sm:inline-block"></span>
+      <span>Rails 8 &middot; Midtrans Sandbox</span>
+    </div>
+  </div>
+</footer>
