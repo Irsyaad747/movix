@@ -1,3 +1,11 @@
+require "net/http"
+require "uri"
+require "json"
+require "openssl"
+require "timeout"
+require "socket"
+
+
 module Midtrans
   # Pembungkus tipis Net::HTTP untuk API Midtrans.
   class HttpClient
